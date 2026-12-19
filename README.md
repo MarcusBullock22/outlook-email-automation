@@ -1,9 +1,22 @@
-# Outlook email automation
+# Outlook follow-up automation
 
-Group records at least one calendar year old into one follow-up per email address. The first worksheet must include Email, Updated Date and Data Source. An optional EmailSent date suppresses reminders already sent since the last update.
+This utility groups records that are at least a calendar year old into one follow-up per email address. An optional `EmailSent` date suppresses reminders sent since the most recent update.
 
-Install with `python -m pip install -r requirements.txt`. Run `python draft_followups.py records.xlsx` to count recipients without opening Outlook. On Windows with classic Outlook, add `--draft` to save drafts or `--send` to send immediately.
+## Local run
 
-Review drafts before sending. The source workbook stays intact. Each completed group updates records.report.xlsx. Reconcile the report before repeating a run, particularly after an interruption. Only the first worksheet is exported. Keep recipient data out of Git.
+The first worksheet of `records.xlsx` requires `Email`, `Updated Date` and `Data Source`. In a Python virtual environment, the default command counts recipients without opening Outlook.
 
-[Original source](https://github.com/MarcusBullock22/Python/tree/70e2b76dd9da0da7d90f86ea507f0b6caaca1157/Auto%20Emailer)
+```sh
+python -m pip install -r requirements.txt
+python draft_followups.py records.xlsx
+```
+
+## Delivery modes
+
+| Option | Effect |
+| --- | --- |
+| No flag | Reports the recipient count |
+| `--draft` | Saves drafts in classic Outlook on Windows |
+| `--send` | Sends immediately through classic Outlook on Windows |
+
+The source workbook remains unchanged. Each completed group updates `records.report.xlsx`, which includes only the first worksheet. Repeating a delivery from an unchanged source can duplicate messages.
